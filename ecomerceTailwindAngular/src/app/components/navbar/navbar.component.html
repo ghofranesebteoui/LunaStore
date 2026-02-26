@@ -1,0 +1,144 @@
+<!-- PREMIUM NAVBAR - LUNASTORE DESIGN -->
+<nav class="sticky top-0 z-50 bg-[#faf8f3] border-b border-[#e8e4de] shadow-sm">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+
+    <a class="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2d5a3d] hover:text-[#d4a5a5] transition-colors duration-300" href="/">
+      <span class="text-2xl">🌙</span>
+      lunastore
+    </a>
+
+    <!-- Hamburger Mobile -->
+    <label class="lg:hidden cursor-pointer">
+      <input type="checkbox" class="peer hidden" #mobileMenu />
+      <svg class="w-7 h-7 text-[#2d5a3d] block peer-checked:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg class="w-7 h-7 text-[#2d5a3d] hidden peer-checked:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </label>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden lg:flex items-center gap-6">
+
+      <!-- Espace vide pour centrer la recherche -->
+      <div class="flex-1"></div>
+
+      <!-- Profil, Commandes, Panier -->
+      <div class="flex items-center gap-4">
+
+        <!-- Profil Connecté -->
+        <li class="relative" *ngIf="isLoggedIn()">
+          <button (click)="toggleDropdown()"
+                  class="flex items-center gap-3 text-sm font-medium text-[#2d5a3d] px-5 py-2.5 border border-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all duration-300"
+                  [class.bg-[#d4a5a5]]="isDropdownOpen"
+                  [class.text-white]="isDropdownOpen">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span class="max-w-32 truncate">{{ userName }}</span>
+            <svg class="w-4 h-4 transition-transform duration-200" [class.rotate-180]="isDropdownOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <ul class="absolute top-full right-0 mt-3 w-64 bg-white rounded-2xl shadow-2xl border border-[#e8e4de] overflow-hidden transition-all duration-300 z-50 origin-top-right"
+              [class.scale-100]="isDropdownOpen"
+              [class.opacity-100]="isDropdownOpen"
+              [class.scale-95]="!isDropdownOpen"
+              [class.opacity-0]="!isDropdownOpen"
+              [class.pointer-events-none]="!isDropdownOpen"
+              [class.pointer-events-auto]="isDropdownOpen">
+            <li>
+              <a routerLink="/addresses" (click)="isDropdownOpen = false"
+                 class="flex items-center gap-4 px-6 py-4 text-sm text-[#2d5a3d] hover:bg-[#faf8f3] transition-colors">
+                <svg class="w-5 h-5 text-[#a8897a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Mes adresses
+              </a>
+            </li>
+            <li>
+              <a routerLink="/orders" (click)="isDropdownOpen = false"
+                 class="flex items-center gap-4 px-6 py-4 text-sm text-[#2d5a3d] hover:bg-[#faf8f3] transition-colors">
+                <svg class="w-5 h-5 text-[#a8897a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0v6l-8 4m8-10l-8 4m0 0l-8-4m8 4v10"/>
+                </svg>
+                Mes commandes
+              </a>
+            </li>
+            <li class="border-t border-[#e8e4de]">
+              <button (click)="logout()"
+                      class="w-full flex items-center gap-4 px-6 py-4 text-sm text-[#d4a5a5] hover:bg-[#faf8f3] transition-colors font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                Déconnexion
+              </button>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Se connecter (si non connecté) -->
+        <li *ngIf="!isLoggedIn() && !isLoginPage() && !isSignupPage()">
+          <a routerLink="/sign-in"
+             class="flex items-center gap-3 text-sm font-medium text-[#2d5a3d] px-5 py-2.5 border border-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            Se connecter
+          </a>
+        </li>
+
+        <!-- Commandes -->
+        <li *ngIf="isLoggedIn()">
+          <a routerLink="/orders"
+             class="flex items-center gap-3 text-sm font-medium text-[#2d5a3d] px-5 py-2.5 border border-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0v6l-8 4m8-10l-8 4m0 0l-8-4m8 4V3"/>
+            </svg>
+            Commandes
+          </a>
+        </li>
+
+        <!-- Panier -->
+        <li *ngIf="isLoggedIn()" class="relative">
+          <a routerLink="/my-cart"
+             class="flex items-center gap-3 text-sm font-medium text-[#2d5a3d] px-5 py-2.5 border border-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7.25 13h9.5l3.5-8H5.75M7.25 13L5.75 5m1.5 8l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            Panier
+            <span *ngIf="cartCount > 0"
+                  class="absolute -top-2 -right-2 bg-[#d4a5a5] text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center">
+              {{ cartCount }}
+            </span>
+          </a>
+        </li>
+
+      </div>
+    </ul>
+
+    <!-- Mobile Menu -->
+    <div class="hidden peer-checked:block fixed inset-x-0 top-16 bg-[#faf8f3] shadow-xl border-t border-[#e8e4de] p-6 z-40">
+      <ul class="space-y-4 text-[#2d5a3d]">
+        <li *ngIf="isLoggedIn()">
+          <div class="font-medium text-lg mb-3">{{ userName }}</div>
+          <div class="pl-4 space-y-2">
+            <a routerLink="/addresses" class="block py-2 text-sm hover:text-[#d4a5a5]">Mes adresses</a>
+            <a routerLink="/orders" class="block py-2 text-sm hover:text-[#d4a5a5]">Mes commandes</a>
+            <button (click)="logout()" class="block py-2 text-sm text-[#d4a5a5] font-medium">Déconnexion</button>
+          </div>
+        </li>
+        <li *ngIf="!isLoggedIn() && !isLoginPage() && !isSignupPage()">
+          <a routerLink="/sign-in" class="block py-3 text-sm font-medium hover:text-[#d4a5a5]">Se connecter</a>
+        </li>
+        <li *ngIf="isLoggedIn()">
+          <a routerLink="/my-cart" class="block py-3 text-sm font-medium hover:text-[#d4a5a5]">Panier ({{ cartCount }})</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

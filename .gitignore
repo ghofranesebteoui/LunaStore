@@ -1,0 +1,17 @@
+# Backend (Java/Maven)
+Back-End-Ecommerce/target/
+Back-End-Ecommerce/.idea/
+Back-End-Ecommerce/*.iml
+Back-End-Ecommerce/.classpath
+Back-End-Ecommerce/.project
+Back-End-Ecommerce/.settings/
+
+# Frontend (Angular)
+ecomerceTailwindAngular/node_modules/
+ecomerceTailwindAngular/.angular/
+ecomerceTailwindAngular/dist/
+ecomerceTailwindAngular/.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

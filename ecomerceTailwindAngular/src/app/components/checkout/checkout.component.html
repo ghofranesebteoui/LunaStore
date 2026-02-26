@@ -1,0 +1,337 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#faf8f3] pt-16 pb-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Titre principal -->
+    <h1 class="text-center font-serif text-5xl lg:text-6xl font-light text-[#2d5a3d] mb-16 tracking-wide">
+      Finaliser ma commande
+    </h1>
+
+    <!-- Barre de progression -->
+    <div class="flex items-center justify-center mb-16">
+      <div class="flex items-center gap-8 lg:gap-16">
+
+        <!-- Étape 1 -->
+        <div class="flex items-center">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-medium transition-all"
+               [ngClass]="{
+                 'bg-[#2d5a3d] text-white': currentView === 'shipping',
+                 'bg-[#d4a5a5] text-[#2d5a3d]': currentView !== 'shipping'
+               }">
+            1
+          </div>
+          <div class="ml-4">
+            <p class="font-medium text-[#2d5a3d]">Adresse de livraison</p>
+          </div>
+        </div>
+
+        <div class="w-32 lg:w-64 h-1"
+             [ngClass]="{
+               'bg-[#d4a5a5]': currentView !== 'shipping',
+               'bg-[#e8e4de]': currentView === 'shipping'
+             }">
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="flex items-center">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-medium transition-all"
+               [ngClass]="{
+                 'bg-[#2d5a3d] text-white': currentView === 'payment',
+                 'bg-[#d4a5a5] text-[#2d5a3d]': currentView !== 'payment'
+               }">
+            2
+          </div>
+          <div class="ml-4">
+            <p class="font-medium text-[#2d5a3d]">Paiement</p>
+          </div>
+        </div>
+
+        <div class="w-32 lg:w-64 h-1"
+             [ngClass]="{
+               'bg-[#d4a5a5]': currentView === 'confirmation',
+               'bg-[#e8e4de]': currentView !== 'confirmation'
+             }">
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="flex items-center">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center transition-all"
+               [ngClass]="{
+                 'bg-[#2d5a3d] text-white': currentView === 'confirmation',
+                 'bg-[#d4a5a5] text-white': currentView !== 'confirmation'
+               }">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="font-medium text-[#2d5a3d]">Confirmation</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-12">
+
+      <!-- Étapes -->
+      <div class="lg:col-span-2 space-y-12">
+
+        <!-- ÉTAPE 1 : Adresse -->
+<div class="bg-white rounded-2xl shadow-xl border border-[#e8e4de] p-8 lg:p-12"
+     [class.hidden]="currentView !== 'shipping'">
+
+  <h2 class="font-serif text-3xl text-[#2d5a3d] mb-8 flex items-center gap-4">
+    <span class="w-12 h-12 bg-[#d4a5a5]/20 rounded-full flex items-center justify-center text-[#d4a5a5]">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+    </span>
+    Adresse de livraison
+  </h2>
+
+  <div *ngIf="addresses.length > 0; else noAddress" class="space-y-4">
+    <div *ngFor="let addr of addresses"
+         class="p-6 border-2 rounded-xl cursor-pointer transition-all duration-300 hover:shadow-lg"
+         [ngClass]="{
+           'border-[#d4a5a5] bg-[#d4a5a5]/5 shadow-md': selectedAddress?.id === addr.id,
+           'border-[#e8e4de] hover:border-[#d4a5a5]/50': selectedAddress?.id !== addr.id
+         }"
+         (click)="selectedAddress = addr">
+
+      <div class="flex items-start justify-between">
+        <div class="flex-1">
+          <p class="font-medium text-[#2d5a3d] text-lg">{{ addr.streetAddress }}</p>
+          <p class="text-[#a8897a] text-sm mt-2">
+            {{ addr.city }}, {{ addr.state }} {{ addr.zipCode }}<br>
+            {{ addr.country }}
+          </p>
+        </div>
+
+        <!-- Indicateur de sélection -->
+        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ml-4"
+             [ngClass]="{
+               'border-[#d4a5a5] bg-[#d4a5a5]': selectedAddress?.id === addr.id,
+               'border-[#e8e4de]': selectedAddress?.id !== addr.id
+             }">
+          <svg *ngIf="selectedAddress?.id === addr.id" 
+               class="w-4 h-4 text-white" 
+               fill="none" 
+               stroke="currentColor" 
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message si une adresse est sélectionnée -->
+    <div *ngIf="selectedAddress" 
+         class="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+      <p class="text-green-700 text-sm flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        Adresse sélectionnée : {{ selectedAddress.streetAddress }}
+      </p>
+    </div>
+  </div>
+
+  <ng-template #noAddress>
+    <div class="text-center py-12 bg-[#faf8f3]/50 rounded-xl">
+      <svg class="w-16 h-16 mx-auto text-[#d4a5a5] mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+      <p class="text-[#a8897a] mb-6 text-lg">Aucune adresse enregistrée</p>
+      <button routerLink="/addresses"
+              class="px-8 py-4 border-2 border-[#d4a5a5] text-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all font-medium">
+        Ajouter une adresse
+      </button>
+    </div>
+  </ng-template>
+
+  <button (click)="onContinueToPayment()"
+          [disabled]="!selectedAddress"
+          [ngClass]="{
+            'opacity-50 cursor-not-allowed': !selectedAddress,
+            'hover:bg-[#d4a5a5] hover:text-[#2d5a3d] hover:shadow-2xl transform hover:-translate-y-1': selectedAddress
+          }"
+          class="mt-10 w-full py-5 bg-[#2d5a3d] text-white rounded-full transition-all duration-500 font-medium text-lg shadow-xl">
+    {{ selectedAddress ? 'Continuer vers le paiement →' : 'Veuillez sélectionner une adresse' }}
+  </button>
+</div>
+
+        <!-- ÉTAPE 2 : Paiement -->
+        <div class="bg-white rounded-2xl shadow-xl border border-[#e8e4de] p-8 lg:p-12"
+             [class.hidden]="currentView !== 'payment'">
+
+          <h2 class="font-serif text-3xl text-[#2d5a3d] mb-8 flex items-center gap-4">
+            <span class="w-12 h-12 bg-[#d4a5a5]/20 rounded-full flex items-center justify-center text-[#d4a5a5]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+              </svg>
+            </span>
+            Mode de paiement
+          </h2>
+
+          <div class="space-y-6">
+
+            <!-- Choix mode -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <!-- Cash -->
+              <label class="p-6 border-2 rounded-xl cursor-pointer transition-all"
+                     [ngClass]="{
+                       'border-[#d4a5a5] bg-[#d4a5a5]/5': selectedPaymentMethod === 'cashOnDelivery',
+                       'border-[#e8e4de]': selectedPaymentMethod !== 'cashOnDelivery'
+                     }"
+                     (click)="selectedPaymentMethod = 'cashOnDelivery'">
+
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-[#2d5a3d]">Paiement à la livraison</p>
+                    <p class="text-sm text-[#a8897a]">Payez comptant à la réception</p>
+                  </div>
+
+                  <div class="w-8 h-8 rounded-full border-2 border-[#d4a5a5] flex items-center justify-center"
+                       [ngClass]="{ 'bg-[#d4a5a5]': selectedPaymentMethod === 'cashOnDelivery' }">
+                    <div class="w-4 h-4 bg-white rounded-full"
+                         *ngIf="selectedPaymentMethod === 'cashOnDelivery'"></div>
+                  </div>
+
+                </div>
+              </label>
+
+              <!-- Carte -->
+              <label class="p-6 border-2 rounded-xl cursor-pointer transition-all"
+                     [ngClass]="{
+                       'border-[#d4a5a5] bg-[#d4a5a5]/5': selectedPaymentMethod === 'creditCard',
+                       'border-[#e8e4de]': selectedPaymentMethod !== 'creditCard'
+                     }"
+                     (click)="selectedPaymentMethod = 'creditCard'">
+
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-[#2d5a3d]">Carte bancaire</p>
+                    <p class="text-sm text-[#a8897a]">Visa, Mastercard, etc.</p>
+                  </div>
+
+                  <div class="w-8 h-8 rounded-full border-2 border-[#d4a5a5] flex items-center justify-center"
+                       [ngClass]="{ 'bg-[#d4a5a5]': selectedPaymentMethod === 'creditCard' }">
+                    <div class="w-4 h-4 bg-white rounded-full"
+                         *ngIf="selectedPaymentMethod === 'creditCard'"></div>
+                  </div>
+
+                </div>
+              </label>
+
+            </div>
+
+            <!-- Formulaire carte -->
+            <div *ngIf="selectedPaymentMethod === 'creditCard'"
+                 class="space-y-6 pt-6 border-t-2 border-[#e8e4de]">
+              <input type="text" [(ngModel)]="cardholderName" placeholder="Titulaire de la carte"
+                     class="w-full px-6 py-4 border-2 border-[#d4a5a5]/30 rounded-xl focus:border-[#d4a5a5] focus:ring-4 focus:ring-[#d4a5a5]/20 transition-all">
+
+              <input type="text" [(ngModel)]="cardNumber" placeholder="Numéro de carte" maxlength="19"
+                     class="w-full px-6 py-4 border-2 border-[#d4a5a5]/30 rounded-xl focus:border-[#d4a5a5] focus:ring-4 focus:ring-[#d4a5a5]/20 transition-all">
+
+              <div class="grid grid-cols-2 gap-6">
+                <input type="month" [(ngModel)]="cardExpiry"
+                       class="px-6 py-4 border-2 border-[#d4a5a5]/30 rounded-xl focus:border-[#d4a5a5] focus:ring-4 focus:ring-[#d4a5a5]/20">
+
+                <input type="text" [(ngModel)]="cardCVV" placeholder="CVV" maxlength="4"
+                       class="px-6 py-4 border-2 border-[#d4a5a5]/30 rounded-xl focus:border-[#d4a5a5] focus:ring-4 focus:ring-[#d4a5a5]/20">
+              </div>
+            </div>
+
+            <button (click)="onConfirmOrder()"
+                    class="w-full py-6 bg-[#2d5a3d] text-white text-xl font-medium rounded-full hover:bg-[#d4a5a5] hover:text-[#2d5a3d] transition-all duration-500 shadow-2xl transform hover:-translate-y-2">
+              Confirmer la commande → {{ cart.totalPrice.toFixed(3) }} TND
+            </button>
+
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3 : Confirmation -->
+        <div class="text-center py-20" [class.hidden]="currentView !== 'confirmation'">
+          <div class="inline-block">
+            <div class="w-32 h-32 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-8">
+              <svg class="w-16 h-16 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                      d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <h2 class="font-serif text-5xl text-[#2d5a3d] mb-4">Merci pour votre commande !</h2>
+            <p class="text-xl text-[#a8897a] mb-10">Un e-mail de confirmation vous a été envoyé.</p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+              <a routerLink="/orders"
+                 class="px-10 py-5 border-2 border-[#d4a5a5] text-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all font-medium text-lg">
+                Voir mes commandes
+              </a>
+              <a routerLink="/"
+                 class="px-10 py-5 bg-[#2d5a3d] text-white rounded-full hover:bg-[#d4a5a5] hover:text-[#2d5a3d] transition-all font-medium text-lg shadow-xl">
+                Continuer mes achats
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Récapitulatif panier -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl shadow-xl border border-[#e8e4de] p-8 sticky top-24">
+
+          <h3 class="font-serif text-2xl text-[#2d5a3d] mb-8">Récapitulatif</h3>
+
+          <div class="space-y-4 mb-8">
+            <div *ngFor="let item of cart.cartItems" class="flex gap-4">
+              <img [src]="item.product.imageUrl || 'https://via.placeholder.com/80'"
+                   class="w-20 h-20 object-cover rounded-lg shadow-sm">
+
+              <div class="flex-1">
+                <p class="font-medium text-[#2d5a3d]">{{ item.product.name }}</p>
+                <p class="text-sm text-[#a8897a]">Quantité : {{ item.quantity }}</p>
+              </div>
+
+              <p class="font-medium text-[#2d5a3d]">
+                {{ (item.quantity * item.product.price).toFixed(3) }} TND
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t-2 border-[#e8e4de] pt-6 space-y-3">
+            <div class="flex justify-between text-lg">
+              <span class="text-[#a8897a]">Sous-total</span>
+              <span class="font-medium">{{ cart.totalPrice.toFixed(3) }} TND</span>
+            </div>
+
+            <div class="flex justify-between text-lg">
+              <span class="text-[#a8897a]">Livraison</span>
+              <span class="text-green-600 font-medium">Gratuite</span>
+            </div>
+
+            <div class="flex justify-between text-xl font-bold pt-2">
+              <span class="text-[#2d5a3d]">Total</span>
+              <span>{{ cart.totalPrice.toFixed(3) }} TND</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

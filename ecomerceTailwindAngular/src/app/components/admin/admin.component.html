@@ -1,0 +1,788 @@
+<div class="flex min-h-screen bg-[#faf8f3]">
+  <!-- Sidebar -->
+  <div
+    class="w-64 bg-gradient-to-b from-[#2d5a3d] to-[#1e3d29] text-white p-6 shadow-2xl transition-all duration-500 lg:w-72 fixed h-full z-30 transform lg:translate-x-0"
+    [ngClass]="{'translate-x-0': sidebarOpen, '-translate-x-full': !sidebarOpen}"
+  >
+    <div class="flex justify-between items-center mb-8">
+      <h4 class="font-serif text-2xl font-light text-[#d4a5a5] tracking-wide">
+        Admin Panel
+      </h4>
+      <button
+        class="lg:hidden text-white hover:text-[#d4a5a5] transition-colors duration-300"
+        (click)="toggleSidebar()"
+        aria-label="Toggle sidebar"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="space-y-3 flex flex-col h-[calc(100%-4rem)] justify-between">
+      <div class="space-y-3">
+        <li>
+          <button
+            class="w-full px-4 py-3 text-left rounded-lg transition-all duration-300 border border-[#3d6a4d] hover:bg-[#3d6a4d] hover:border-[#d4a5a5] focus:ring-2 focus:ring-[#d4a5a5] flex items-center gap-3 text-sm font-light"
+            [ngClass]="{'bg-[#3d6a4d] border-[#d4a5a5] shadow-lg': currentSection === 'dashboard'}"
+            (click)="navigateTo('dashboard')"
+          >
+            <i class="bi bi-grid-fill text-lg"></i> Dashboard
+          </button>
+        </li>
+        <li>
+          <button
+            class="w-full px-4 py-3 text-left rounded-lg transition-all duration-300 border border-[#3d6a4d] hover:bg-[#3d6a4d] hover:border-[#d4a5a5] focus:ring-2 focus:ring-[#d4a5a5] flex items-center gap-3 text-sm font-light"
+            [ngClass]="{'bg-[#3d6a4d] border-[#d4a5a5] shadow-lg': currentSection === 'users'}"
+            (click)="navigateTo('users')"
+          >
+            <i class="bi bi-people-fill text-lg"></i> Utilisateurs
+          </button>
+        </li>
+        <li>
+          <button
+            class="w-full px-4 py-3 text-left rounded-lg transition-all duration-300 border border-[#3d6a4d] hover:bg-[#3d6a4d] hover:border-[#d4a5a5] focus:ring-2 focus:ring-[#d4a5a5] flex items-center gap-3 text-sm font-light"
+            [ngClass]="{'bg-[#3d6a4d] border-[#d4a5a5] shadow-lg': currentSection === 'categories'}"
+            (click)="navigateTo('categories')"
+          >
+            <i class="bi bi-tags-fill text-lg"></i> Catégories
+          </button>
+        </li>
+        <li>
+          <button
+            class="w-full px-4 py-3 text-left rounded-lg transition-all duration-300 border border-[#3d6a4d] hover:bg-[#3d6a4d] hover:border-[#d4a5a5] focus:ring-2 focus:ring-[#d4a5a5] flex items-center gap-3 text-sm font-light"
+            [ngClass]="{'bg-[#3d6a4d] border-[#d4a5a5] shadow-lg': currentSection === 'products'}"
+            (click)="navigateTo('products')"
+          >
+            <i class="bi bi-box-seam text-lg"></i> Produits
+          </button>
+        </li>
+        <li>
+          <button
+            class="w-full px-4 py-3 text-left rounded-lg transition-all duration-300 border border-[#3d6a4d] hover:bg-[#3d6a4d] hover:border-[#d4a5a5] focus:ring-2 focus:ring-[#d4a5a5] flex items-center gap-3 text-sm font-light"
+            [ngClass]="{'bg-[#3d6a4d] border-[#d4a5a5] shadow-lg': currentSection === 'orders'}"
+            (click)="navigateTo('orders')"
+          >
+            <i class="bi bi-cart-check-fill text-lg"></i> Commandes
+          </button>
+        </li>
+      </div>
+      <li>
+        <button
+          class="w-full px-4 py-3 text-left rounded-lg transition-all duration-300 border border-[#8b4444] hover:bg-[#8b4444] hover:border-[#d4a5a5] focus:ring-2 focus:ring-[#d4a5a5] flex items-center gap-3 text-sm font-light"
+          (click)="logout()"
+        >
+          <i class="bi bi-box-arrow-right text-lg"></i> Déconnexion
+        </button>
+      </li>
+    </ul>
+  </div>
+
+ <!-- Mobile Overlay -->
+  <div
+    *ngIf="sidebarOpen"
+    class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-20 transition-opacity duration-300"
+    (click)="toggleSidebar()"
+  ></div>
+
+  <!-- Sidebar Toggle Button (Mobile) -->
+  <button
+    class="lg:hidden fixed top-4 left-4 z-50 bg-[#2d5a3d] text-white p-3 rounded-full shadow-lg hover:bg-[#3d6a4d] transition-all duration-300"
+    (click)="toggleSidebar()"
+    aria-label="Toggle sidebar"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        [attr.d]="sidebarOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'"
+      ></path>
+    </svg>
+  </button>
+
+   <!-- Main Content -->
+  <div class="flex-1 p-8 lg:ml-72">
+    <!-- Dashboard Section -->
+    <div
+      *ngIf="currentSection === 'dashboard'"
+      class="transform transition-all duration-300"
+    >
+      <app-dashboard></app-dashboard>
+    </div>
+
+        <!-- User Management Section -->
+    <div
+      *ngIf="currentSection === 'users'"
+      class="bg-white rounded-xl shadow-sm p-8 border border-[#e8e4de]"
+    >
+      <h2 class="font-serif text-3xl font-light text-[#2d5a3d] mb-6 tracking-tight">Gestion des Utilisateurs</h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-[#e8e4de]">
+          <thead class="bg-[#2d5a3d]">
+            <tr>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">#</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Nom</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Email</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Téléphone</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-[#e8e4de]">
+            <tr *ngFor="let user of users; let i = index" class="hover:bg-[#faf8f3] transition-colors duration-200">
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ i + 1 }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ user.username }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ user.email }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ user.phone }}</td>
+              <td class="px-6 py-4 whitespace-nowrap space-x-2">
+                <button
+                  class="px-4 py-2 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 text-sm"
+                  (click)="openEditUserModal(user)"
+                >
+                  Modifier
+                </button>
+                <button
+                  class="px-4 py-2 bg-[#8b4444] text-white rounded-lg hover:bg-[#a84c4c] transition-all duration-200 text-sm"
+                  (click)="deleteUser(user.id)"
+                >
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Category Management Section -->
+    <div
+      *ngIf="currentSection === 'categories'"
+      class="bg-white rounded-xl shadow-sm p-8 border border-[#e8e4de]"
+    >
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="font-serif text-3xl font-light text-[#2d5a3d] tracking-tight">Gestion des Catégories</h2>
+        <button
+          class="px-6 py-3 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 flex items-center gap-2"
+          (click)="openAddCategoryModal()"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Ajouter
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-[#e8e4de]">
+          <thead class="bg-[#2d5a3d]">
+            <tr>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">#</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Nom</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-[#e8e4de]">
+            <tr *ngFor="let category of categories; let i = index" class="hover:bg-[#faf8f3] transition-colors duration-200">
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ i + 1 }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ category.name }}</td>
+              <td class="px-6 py-4 whitespace-nowrap space-x-2">
+                <button
+                  class="px-4 py-2 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 text-sm"
+                  (click)="openEditCategoryModal(category)"
+                >
+                  Modifier
+                </button>
+                <button
+                  class="px-4 py-2 bg-[#8b4444] text-white rounded-lg hover:bg-[#a84c4c] transition-all duration-200 text-sm"
+                  (click)="deleteCategory(category.id)"
+                >
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Product Management Section -->
+    <div
+      *ngIf="currentSection === 'products'"
+      class="bg-white rounded-xl shadow-sm p-8 border border-[#e8e4de]"
+    >
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="font-serif text-3xl font-light text-[#2d5a3d] tracking-tight">Gestion des Produits</h2>
+        <button
+          class="px-6 py-3 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 flex items-center gap-2"
+          (click)="openAddProductModal()"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Ajouter
+        </button>
+      </div>
+      <div class="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2">Rechercher</label>
+          <input
+            type="text"
+            placeholder="Nom ou description..."
+            class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg bg-white text-[#2d5a3d] focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+            [(ngModel)]="searchQuery"
+            (input)="onSearch()"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2">Catégorie</label>
+          <select
+  class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg bg-white text-[#2d5a3d] focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200"
+  (change)="onCategoryChange($event)"
+>
+  <option value="">Tous les produits</option>
+  <option *ngFor="let category of categories" [value]="category.id">
+    {{ category.name }}
+  </option>
+</select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-[#e8e4de]">
+          <thead class="bg-[#2d5a3d]">
+            <tr>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">#</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Nom</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Description</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Prix</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Stock</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Image</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-[#e8e4de]">
+            <tr *ngFor="let product of filteredProducts; let i = index" class="hover:bg-[#faf8f3] transition-colors duration-200">
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ i + 1 }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ product.name }}</td>
+              <td class="px-6 py-4 text-[#2d5a3d] max-w-xs truncate">{{ product.description }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ product.price }} TND</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ product.stock }}</td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <a
+                  [href]="product.imageUrl"
+                  class="text-[#d4a5a5] hover:text-[#2d5a3d] hover:underline transition-colors duration-200"
+                  target="_blank"
+                >
+                  Voir
+                </a>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap space-x-2">
+                <button
+                  class="px-4 py-2 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 text-sm"
+                  (click)="openEditProductModal(product)"
+                >
+                  Modifier
+                </button>
+                <button
+                  class="px-4 py-2 bg-[#8b4444] text-white rounded-lg hover:bg-[#a84c4c] transition-all duration-200 text-sm"
+                  (click)="deleteProduct(product.id)"
+                >
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Orders Management Section -->
+    <div
+      *ngIf="currentSection === 'orders'"
+      class="bg-white rounded-xl shadow-sm p-8 border border-[#e8e4de]"
+    >
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="font-serif text-3xl font-light text-[#2d5a3d] tracking-tight">Gestion des Commandes</h2>
+      </div>
+
+      <div *ngIf="isLoadingOrders" class="text-center text-[#a8897a] py-8">
+        <p>Chargement des commandes...</p>
+      </div>
+      <div *ngIf="!isLoadingOrders && errorMessage" class="text-[#8b4444] text-center mb-4 py-4 bg-red-50 rounded-lg">
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="!isLoadingOrders && orders.length === 0 && !errorMessage" class="text-center text-[#a8897a] py-8">
+        <p>Aucune commande disponible.</p>
+      </div>
+
+      <div *ngIf="!isLoadingOrders && orders.length > 0" class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-[#e8e4de]">
+          <thead class="bg-[#2d5a3d]">
+            <tr>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">#</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">ID</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Utilisateur</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Total</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Statut</th>
+              <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-[#e8e4de]">
+            <tr *ngFor="let order of orders; let i = index" class="hover:bg-[#faf8f3] transition-colors duration-200">
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ i + 1 }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ order.id }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ order.userId }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-[#2d5a3d]">{{ order.totalPrice }} TND</td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="px-3 py-1 text-xs rounded-full"
+                  [ngClass]="{
+                    'bg-green-100 text-green-800': order.status === 'DELIVERED',
+                    'bg-blue-100 text-blue-800': order.status === 'PENDING',
+                    'bg-yellow-100 text-yellow-800': order.status === 'PROCESSING',
+                    'bg-red-100 text-red-800': order.status === 'CANCELLED'
+                  }">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap space-x-2">
+                <button
+                  class="px-4 py-2 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 text-sm"
+                  (click)="openEditOrderModal(order)"
+                >
+                  Modifier
+                </button>
+                <button
+                  class="px-4 py-2 bg-[#8b4444] text-white rounded-lg hover:bg-[#a84c4c] transition-all duration-200 text-sm"
+                  (click)="deleteOrder(order.id)"
+                >
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- User Modal -->
+<div
+  *ngIf="userModalVisible"
+  class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 animate-fadeIn"
+>
+  <div class="bg-white rounded-xl p-8 max-w-md w-full shadow-2xl transform transition-all">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-serif text-2xl font-light text-[#2d5a3d] tracking-tight">
+        {{ isEditMode ? 'Modifier Utilisateur' : 'Ajouter Utilisateur' }}
+      </h3>
+      <button
+        class="text-[#a8897a] hover:text-[#2d5a3d] transition-colors duration-300 text-2xl"
+        (click)="closeUserModal()"
+        aria-label="Fermer la modal"
+      >
+        ×
+      </button>
+    </div>
+    <form [formGroup]="userForm" (ngSubmit)="updateUser()">
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="username">Nom d'utilisateur</label>
+        <input
+          id="username"
+          formControlName="username"
+          type="text"
+          class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+          [ngClass]="{'border-red-500': userForm.get('username')?.invalid && userForm.get('username')?.touched}"
+          placeholder="Entrez le nom d'utilisateur"
+        />
+        <p
+          *ngIf="userForm.get('username')?.invalid && userForm.get('username')?.touched"
+          class="text-red-500 text-xs mt-1"
+        >
+          Le nom d'utilisateur est requis et doit contenir au moins 3 caractères.
+        </p>
+      </div>
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="email">Email</label>
+        <input
+          id="email"
+          formControlName="email"
+          type="email"
+          class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+          [ngClass]="{'border-red-500': userForm.get('email')?.invalid && userForm.get('email')?.touched}"
+          placeholder="exemple@email.com"
+        />
+        <p
+          *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched"
+          class="text-red-500 text-xs mt-1"
+        >
+          Un email valide est requis.
+        </p>
+      </div>
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="phone">Téléphone</label>
+        <input
+          id="phone"
+          formControlName="phone"
+          type="text"
+          class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+          [ngClass]="{'border-red-500': userForm.get('phone')?.invalid && userForm.get('phone')?.touched}"
+          placeholder="0612345678"
+        />
+        <p
+          *ngIf="userForm.get('phone')?.invalid && userForm.get('phone')?.touched"
+          class="text-red-500 text-xs mt-1"
+        >
+          Le téléphone doit contenir 8 chiffres.
+        </p>
+      </div>
+      <div class="flex justify-end space-x-3">
+        <button
+          type="button"
+          class="px-5 py-2.5 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-all duration-200 font-medium"
+          (click)="closeUserModal()"
+        >
+          Annuler
+        </button>
+        <button
+          type="submit"
+          class="px-5 py-2.5 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 font-medium"
+          [disabled]="userForm.invalid"
+        >
+          {{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div
+  *ngIf="categoryModalVisible"
+  class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 animate-fadeIn"
+>
+  <div class="bg-white rounded-xl p-8 max-w-md w-full shadow-2xl transform transition-all">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-serif text-2xl font-light text-[#2d5a3d] tracking-tight">
+        {{ isEditMode ? 'Modifier Catégorie' : 'Ajouter Catégorie' }}
+      </h3>
+      <button
+        class="text-[#a8897a] hover:text-[#2d5a3d] transition-colors duration-300 text-2xl"
+        (click)="closeCategoryModal()"
+        aria-label="Fermer la modal"
+      >
+        ×
+      </button>
+    </div>
+    <form [formGroup]="categoryForm" (ngSubmit)="saveCategory()">
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="categoryName">Nom de la catégorie</label>
+        <input
+          id="categoryName"
+          formControlName="name"
+          type="text"
+          class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+          [ngClass]="{'border-red-500': categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched}"
+          placeholder="Entrez le nom de la catégorie"
+        />
+        <p
+          *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched"
+          class="text-red-500 text-xs mt-1"
+        >
+          Le nom de la catégorie est requis et doit contenir au moins 3 caractères.
+        </p>
+      </div>
+      <div class="flex justify-end space-x-3">
+        <button
+          type="button"
+          class="px-5 py-2.5 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-all duration-200 font-medium"
+          (click)="closeCategoryModal()"
+        >
+          Annuler
+        </button>
+        <button
+          type="submit"
+          class="px-5 py-2.5 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 font-medium"
+          [disabled]="categoryForm.invalid"
+        >
+          {{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div
+  *ngIf="productModalVisible"
+  class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 animate-fadeIn overflow-y-auto"
+>
+  <div class="bg-white rounded-xl p-8 max-w-2xl w-full shadow-2xl transform transition-all my-8">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-serif text-2xl font-light text-[#2d5a3d] tracking-tight">
+        {{ isEditMode ? 'Modifier Produit' : 'Ajouter Produit' }}
+      </h3>
+      <button
+        class="text-[#a8897a] hover:text-[#2d5a3d] transition-colors duration-300 text-2xl"
+        (click)="closeProductModal()"
+        aria-label="Fermer la modal"
+      >
+        ×
+      </button>
+    </div>
+    <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Product Name -->
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="productName">Nom du produit</label>
+          <input
+            id="productName"
+            formControlName="name"
+            type="text"
+            class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+            [ngClass]="{'border-red-500': productForm.get('name')?.invalid && productForm.get('name')?.touched}"
+            placeholder="Nom du produit"
+          />
+          <p
+            *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched"
+            class="text-red-500 text-xs mt-1"
+          >
+            Le nom est requis (min. 3 caractères).
+          </p>
+        </div>
+
+        <!-- Category -->
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="categoryId">Catégorie</label>
+          <select
+            id="categoryId"
+            formControlName="categoryId"
+            class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200"
+            [ngClass]="{'border-red-500': productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched}"
+          >
+            <option value="">Sélectionnez une catégorie</option>
+            <option *ngFor="let category of categories" [value]="category.id">
+              {{ category.name }}
+            </option>
+          </select>
+          <p
+            *ngIf="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched"
+            class="text-red-500 text-xs mt-1"
+          >
+            La catégorie est requise.
+          </p>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="price">Prix (TND)</label>
+          <input
+            id="price"
+            formControlName="price"
+            type="number"
+            min="0"
+            step="0.01"
+            class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+            [ngClass]="{'border-red-500': productForm.get('price')?.invalid && productForm.get('price')?.touched}"
+            placeholder="0.00"
+          />
+          <p
+            *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched"
+            class="text-red-500 text-xs mt-1"
+          >
+            Le prix doit être supérieur à 0.
+          </p>
+        </div>
+
+        <!-- Stock -->
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="stock">Stock</label>
+          <input
+            id="stock"
+            formControlName="stock"
+            type="number"
+            min="0"
+            class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+            [ngClass]="{'border-red-500': productForm.get('stock')?.invalid && productForm.get('stock')?.touched}"
+            placeholder="0"
+          />
+          <p
+            *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched"
+            class="text-red-500 text-xs mt-1"
+          >
+            Le stock doit être supérieur à 0.
+          </p>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="3"
+          class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a] resize-none"
+          [ngClass]="{'border-red-500': productForm.get('description')?.invalid && productForm.get('description')?.touched}"
+          placeholder="Description du produit..."
+        ></textarea>
+        <p
+          *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched"
+          class="text-red-500 text-xs mt-1"
+        >
+          La description est requise.
+        </p>
+      </div>
+
+      <!-- Image URL -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="imageUrl">URL de l'image</label>
+        <input
+          id="imageUrl"
+          formControlName="imageUrl"
+          type="text"
+          class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+          [ngClass]="{'border-red-500': productForm.get('imageUrl')?.invalid && productForm.get('imageUrl')?.touched}"
+          placeholder="https://exemple.com/image.jpg"
+        />
+        <p
+          *ngIf="productForm.get('imageUrl')?.invalid && productForm.get('imageUrl')?.touched"
+          class="text-red-500 text-xs mt-1"
+        >
+          Une URL valide est requise.
+        </p>
+      </div>
+
+      <div class="flex justify-end space-x-3">
+        <button
+          type="button"
+          class="px-5 py-2.5 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-all duration-200 font-medium"
+          (click)="closeProductModal()"
+        >
+          Annuler
+        </button>
+        <button
+          type="submit"
+          class="px-5 py-2.5 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 font-medium"
+          [disabled]="productForm.invalid"
+        >
+          {{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div
+  *ngIf="orderModalVisible"
+  class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 animate-fadeIn"
+>
+  <div class="bg-white rounded-xl p-8 max-w-md w-full shadow-2xl transform transition-all">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-serif text-2xl font-light text-[#2d5a3d] tracking-tight">
+        Modifier le Statut
+      </h3>
+      <button
+        class="text-[#a8897a] hover:text-[#2d5a3d] transition-colors duration-300 text-2xl"
+        (click)="closeOrderModal()"
+        aria-label="Fermer la modal"
+      >
+        ×
+      </button>
+    </div>
+    <form [formGroup]="orderForm" (ngSubmit)="updateOrderStatus()">
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2" for="status">Statut de la commande</label>
+        <select
+          id="status"
+          formControlName="status"
+          class="w-full px-4 py-3 border border-[#d4a5a5] rounded-lg focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200"
+          [ngClass]="{'border-red-500': orderForm.get('status')?.invalid && orderForm.get('status')?.touched}"
+        >
+          <option value="">Sélectionnez un statut</option>
+          <option *ngFor="let status of orderStatuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+        <p
+          *ngIf="orderForm.get('status')?.invalid && orderForm.get('status')?.touched"
+          class="text-red-500 text-xs mt-1"
+        >
+          Le statut est requis.
+        </p>
+      </div>
+      <div class="flex justify-end space-x-3">
+        <button
+          type="button"
+          class="px-5 py-2.5 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-all duration-200 font-medium"
+          (click)="closeOrderModal()"
+        >
+          Annuler
+        </button>
+        <button
+          type="submit"
+          class="px-5 py-2.5 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 font-medium"
+          [disabled]="orderForm.invalid"
+        >
+          Mettre à jour
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Address Modal -->
+<div
+  *ngIf="addressModalVisible"
+  class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 animate-fadeIn"
+>
+  <div class="bg-white rounded-xl p-8 max-w-md w-full shadow-2xl transform transition-all">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-serif text-2xl font-light text-[#2d5a3d] tracking-tight">
+        Adresse de Livraison
+      </h3>
+      <button
+        class="text-[#a8897a] hover:text-[#2d5a3d] transition-colors duration-300 text-2xl"
+        (click)="closeAddressPopup()"
+        aria-label="Fermer la modal"
+      >
+        ×
+      </button>
+    </div>
+    <div class="bg-[#faf8f3] border border-[#e8e4de] rounded-lg p-6">
+      <div class="space-y-3">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-[#d4a5a5] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-[#2d5a3d] mb-1">Adresse complète</p>
+            <p class="text-[#a8897a] leading-relaxed">
+              {{ address?.streetAddress }}<br>
+              {{ address?.city }}, {{ address?.state }}<br>
+              {{ address?.zipCode }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6 flex justify-end">
+      <button
+        type="button"
+        class="px-5 py-2.5 bg-[#2d5a3d] text-white rounded-lg hover:bg-[#d4a5a5] transition-all duration-200 font-medium"
+        (click)="closeAddressPopup()"
+      >
+        Fermer
+      </button>
+    </div>
+  </div>
+</div>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</div>

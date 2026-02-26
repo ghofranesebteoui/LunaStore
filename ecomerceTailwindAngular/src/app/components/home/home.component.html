@@ -1,0 +1,174 @@
+<!-- UPDATED HOME PAGE WITH PREMIUM LUNASTORE DESIGN AND PAGINATION -->
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#faf8f3] py-16 px-4 sm:px-6 lg:px-8">
+  <!-- Page Title -->
+  <div class="max-w-3xl mx-auto text-center mb-16">
+    <h1 class="font-serif text-5xl md:text-6xl font-light text-[#2d5a3d] mb-4 tracking-tight">
+      Découvrez notre collection
+    </h1>
+    <p class="text-[#a8897a] text-lg leading-relaxed">
+      Sélection curatée de pièces élégantes et intemporelles
+    </p>
+  </div>
+
+  <!-- Search Input and Category Filter -->
+  <div class="max-w-3xl mx-auto mb-16">
+    <div class="flex flex-col sm:flex-row gap-6">
+      <!-- Search Input -->
+      <div class="w-full sm:w-1/2">
+        <label for="searchInput" class="block text-sm font-medium text-[#2d5a3d] mb-3">Rechercher</label>
+        <div class="relative flex items-center">
+          <input
+            id="searchInput"
+            type="text"
+            class="w-full px-4 py-3 bg-white text-[#2d5a3d] border border-[#d4a5a5] rounded-lg shadow-sm focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a] text-sm"
+            placeholder="Nom du produit..."
+            [(ngModel)]="searchTerm"
+            (keyup)="searchProducts()"
+            aria-label="Search products"
+          />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[#d4a5a5]">
+            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="w-full sm:w-1/2">
+        <label for="categoryFilter" class="block text-sm font-medium text-[#2d5a3d] mb-3">Catégorie</label>
+        <div class="relative">
+          <select
+            id="categoryFilter"
+            class="w-full px-4 py-3 bg-white text-[#2d5a3d] border border-[#d4a5a5] rounded-lg shadow-sm focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 appearance-none cursor-pointer text-sm"
+            (change)="onCategoryChange($event)"
+            aria-label="Filter by category"
+          >
+            <option value="" disabled selected>Sélectionnez une catégorie</option>
+            <option value="">Toutes les catégories</option>
+            <option *ngFor="let category of categories" [value]="category.id">
+              {{ category.name }}
+            </option>
+          </select>
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[#d4a5a5] pointer-events-none">
+            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      <div
+        *ngFor="let product of paginatedProducts"
+        class="group bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-[#e8e4de] hover:border-[#d4a5a5]"
+      >
+        <!-- Product Image -->
+        <div class="relative w-full h-72 overflow-hidden bg-[#f5f1eb]">
+          <a [routerLink]="['/product', product.id]" class="block w-full h-full">
+            <img
+              [src]="product.imageUrl"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              [alt]="product.name"
+              loading="lazy"
+            />
+          </a>
+        </div>
+
+        <!-- Product Info -->
+        <div class="p-6 text-center">
+          <h5 class="font-serif text-lg font-semibold text-[#2d5a3d] mb-2 line-clamp-1">{{ product.name }}</h5>
+          <p class="text-sm text-[#a8897a] mb-4 line-clamp-2 leading-relaxed">{{ product.description }}</p>
+          <div class="flex items-center justify-between gap-3">
+            <h6 class="text-xl font-semibold text-[#2d5a3d]">{{ product.price }} TND</h6>
+            <button
+              class="bg-[#2d5a3d] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#d4a5a5] transition-all duration-200 flex items-center gap-2 flex-shrink-0"
+              (click)="addToCart(product.id, 1)"
+            >
+              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Ajouter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Products Message -->
+    <div *ngIf="paginatedProducts.length === 0 && errorMessage" class="text-center py-16">
+      <p class="text-[#a8897a] text-lg">{{ errorMessage }}</p>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div *ngIf="totalPages > 1" class="mt-16 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <!-- Page Info -->
+      <div class="text-sm text-[#a8897a]">
+        Page <span class="font-semibold text-[#2d5a3d]">{{ currentPage }}</span> sur 
+        <span class="font-semibold text-[#2d5a3d]">{{ totalPages }}</span>
+      </div>
+
+      <!-- Pagination Buttons -->
+      <div class="flex items-center gap-2">
+        <!-- Previous Button -->
+        <button
+          (click)="previousPage()"
+          [disabled]="currentPage === 1"
+          [class.opacity-50]="currentPage === 1"
+          [class.cursor-not-allowed]="currentPage === 1"
+          class="px-4 py-2 bg-white border border-[#d4a5a5] text-[#2d5a3d] rounded-lg hover:bg-[#f5f1eb] transition-all duration-200 disabled:hover:bg-white flex items-center gap-2"
+          aria-label="Previous page"
+        >
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span class="hidden sm:inline">Précédent</span>
+        </button>
+
+        <!-- Page Numbers -->
+        <div class="flex items-center gap-1">
+          <button
+            *ngFor="let page of getPageNumbers()"
+            (click)="page !== -1 && goToPage(page)"
+            [class.bg-[#2d5a3d]]="page === currentPage"
+            [class.text-white]="page === currentPage"
+            [class.bg-white]="page !== currentPage && page !== -1"
+            [class.text-[#2d5a3d]]="page !== currentPage && page !== -1"
+            [class.cursor-default]="page === -1"
+            [class.border-[#d4a5a5]]="page !== currentPage"
+            [disabled]="page === -1"
+            class="min-w-[40px] h-[40px] border rounded-lg hover:bg-[#d4a5a5] hover:text-white transition-all duration-200 flex items-center justify-center font-medium text-sm"
+            [attr.aria-label]="page !== -1 ? 'Go to page ' + page : null"
+            [attr.aria-current]="page === currentPage ? 'page' : null"
+          >
+            <span *ngIf="page !== -1">{{ page }}</span>
+            <span *ngIf="page === -1">...</span>
+          </button>
+        </div>
+
+        <!-- Next Button -->
+        <button
+          (click)="nextPage()"
+          [disabled]="currentPage === totalPages"
+          [class.opacity-50]="currentPage === totalPages"
+          [class.cursor-not-allowed]="currentPage === totalPages"
+          class="px-4 py-2 bg-white border border-[#d4a5a5] text-[#2d5a3d] rounded-lg hover:bg-[#f5f1eb] transition-all duration-200 disabled:hover:bg-white flex items-center gap-2"
+          aria-label="Next page"
+        >
+          <span class="hidden sm:inline">Suivant</span>
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

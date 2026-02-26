@@ -1,0 +1,270 @@
+<div class="space-y-8">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="flex items-center justify-center py-20">
+    <div class="text-center">
+      <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#2d5a3d]"></div>
+      <p class="mt-4 text-[#a8897a]">Chargement des données...</p>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div *ngIf="!isLoading">
+    <!-- Page Title -->
+    <div class="mb-8">
+      <h1 class="font-serif text-4xl font-light text-[#2d5a3d] mb-2 tracking-tight">Tableau de bord</h1>
+      <p class="text-[#a8897a]">Aperçu de vos statistiques et performances en temps réel</p>
+    </div>
+
+    <!-- Main Metrics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <!-- Sales Card -->
+      <div class="bg-gradient-to-br from-[#2d5a3d] to-[#1e3d29] rounded-xl shadow-lg p-6 border border-[#2d5a3d] hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-sm text-[#d4a5a5] mb-2 font-medium">{{salesData.label}}</p>
+            <h2 class="font-serif text-3xl font-bold text-white">{{salesData.value}}</h2>
+          </div>
+          <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="relative h-16 overflow-hidden">
+          <canvas #salesChart class="w-full h-16"></canvas>
+        </div>
+      </div>
+
+      <!-- Pending Orders Card -->
+      <div class="bg-gradient-to-br from-[#d4a5a5] to-[#c49090] rounded-xl shadow-lg p-6 border border-[#d4a5a5] hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-sm text-[#5a3030] mb-2 font-medium">{{expensesData.label}}</p>
+            <h2 class="font-serif text-3xl font-bold text-white">{{expensesData.value}}</h2>
+          </div>
+          <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="relative h-16 overflow-hidden">
+          <canvas #expensesChart class="w-full h-16"></canvas>
+        </div>
+      </div>
+
+      <!-- Average Revenue Card -->
+      <div class="bg-gradient-to-br from-[#0ea5e9] to-[#0284c7] rounded-xl shadow-lg p-6 border border-[#0ea5e9] hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-sm text-blue-100 mb-2 font-medium">{{profitsData.label}}</p>
+            <h2 class="font-serif text-3xl font-bold text-white">{{profitsData.value}}</h2>
+          </div>
+          <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="relative h-16 overflow-hidden">
+          <canvas #profitsChart class="w-full h-16"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Monthly Orders Chart -->
+      <div class="bg-white rounded-xl shadow-lg p-6 border border-[#e8e4de] hover:shadow-xl transition-shadow duration-300">
+        <div class="flex justify-between items-center mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#2d5a3d] bg-opacity-10 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#2d5a3d]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <h2 class="font-serif text-xl font-light text-[#2d5a3d]">Commandes Mensuelles</h2>
+          </div>
+        </div>
+        <div class="h-64">
+          <canvas #monthlyChart></canvas>
+        </div>
+      </div>
+
+      <!-- Category Distribution Chart -->
+      <div class="bg-white rounded-xl shadow-lg p-6 border border-[#e8e4de] hover:shadow-xl transition-shadow duration-300">
+        <div class="mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#d4a5a5] bg-opacity-20 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-[#2d5a3d]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+            </div>
+            <h2 class="font-serif text-xl font-light text-[#2d5a3d]">Top 5 Best-Sellers</h2>
+            <p class="text-sm text-[#a8897a]">Produits qui rapportent le plus</p>
+          </div>
+        </div>
+        <div class="h-64">
+          <canvas #departmentChart></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <!-- Total Orders -->
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-[#e8e4de] text-center hover:shadow-md transition-shadow duration-300">
+        <div class="w-12 h-12 bg-[#2d5a3d] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6 text-[#2d5a3d]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-light text-[#2d5a3d] mb-1">{{totalOrders}}</h3>
+        <p class="text-sm text-[#a8897a]">Total Commandes</p>
+      </div>
+
+      <!-- Total Customers -->
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-[#e8e4de] text-center hover:shadow-md transition-shadow duration-300">
+        <div class="w-12 h-12 bg-[#d4a5a5] bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6 text-[#d4a5a5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-light text-[#2d5a3d] mb-1">{{totalCustomers}}</h3>
+        <p class="text-sm text-[#a8897a]">Clients</p>
+      </div>
+
+      <!-- Total Products -->
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-[#e8e4de] text-center hover:shadow-md transition-shadow duration-300">
+        <div class="w-12 h-12 bg-[#2d5a3d] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6 text-[#2d5a3d]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-light text-[#2d5a3d] mb-1">{{totalProducts}}</h3>
+        <p class="text-sm text-[#a8897a]">Produits</p>
+      </div>
+
+      <!-- Growth Rate -->
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-[#e8e4de] text-center hover:shadow-md transition-shadow duration-300">
+        <div class="w-12 h-12 bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-3"
+             [ngClass]="growthRate >= 0 ? 'bg-green-500' : 'bg-red-500'">
+          <svg class="w-6 h-6" [ngClass]="growthRate >= 0 ? 'text-green-600' : 'text-red-600'" 
+               fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  [attr.d]="growthRate >= 0 ? 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' : 'M13 17h8m0 0V9m0 8l-8-8-4 4-6-6'"></path>
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-light mb-1" 
+            [ngClass]="growthRate >= 0 ? 'text-green-600' : 'text-red-600'">
+          {{growthRate >= 0 ? '+' : ''}}{{growthRate}}%
+        </h3>
+        <p class="text-sm text-[#a8897a]">Croissance</p>
+      </div>
+    </div>
+
+    <!-- Order Status Overview -->
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-[#e8e4de] mb-8">
+      <h2 class="font-serif text-xl font-light text-[#2d5a3d] mb-6">Statut des Commandes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Completed Orders -->
+        <div class="bg-green-50 rounded-lg p-4 border border-green-200">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm text-green-600 mb-1">Livrées</p>
+              <p class="text-2xl font-serif font-light text-green-700">{{completedOrders}}</p>
+            </div>
+            <div class="w-10 h-10 bg-green-200 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-2 h-2 bg-green-200 rounded-full overflow-hidden">
+            <div class="h-full bg-green-600 rounded-full transition-all duration-500"
+                 [style.width.%]="totalOrders > 0 ? (completedOrders / totalOrders * 100) : 0"></div>
+          </div>
+        </div>
+
+        <!-- Pending Orders -->
+        <div class="bg-yellow-50 rounded-lg p-4 border border-yellow-200">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm text-yellow-600 mb-1">En Attente</p>
+              <p class="text-2xl font-serif font-light text-yellow-700">{{pendingOrders}}</p>
+            </div>
+            <div class="w-10 h-10 bg-yellow-200 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-yellow-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-2 h-2 bg-yellow-200 rounded-full overflow-hidden">
+            <div class="h-full bg-yellow-600 rounded-full transition-all duration-500"
+                 [style.width.%]="totalOrders > 0 ? (pendingOrders / totalOrders * 100) : 0"></div>
+          </div>
+        </div>
+
+        <!-- Cancelled Orders -->
+        <div class="bg-red-50 rounded-lg p-4 border border-red-200">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm text-red-600 mb-1">Annulées</p>
+              <p class="text-2xl font-serif font-light text-red-700">{{cancelledOrders}}</p>
+            </div>
+            <div class="w-10 h-10 bg-red-200 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-2 h-2 bg-red-200 rounded-full overflow-hidden">
+            <div class="h-full bg-red-600 rounded-full transition-all duration-500"
+                 [style.width.%]="totalOrders > 0 ? (cancelledOrders / totalOrders * 100) : 0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stock Alerts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Low Stock Alert -->
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-[#e8e4de]">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-light text-[#2d5a3d]">Stock Faible</h3>
+            <p class="text-sm text-[#a8897a]">Produits avec stock ≤ 10</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-3xl font-serif font-light text-orange-600">{{lowStockProducts}}</span>
+          <span class="text-sm text-[#a8897a]">produit(s)</span>
+        </div>
+      </div>
+
+      <!-- Out of Stock Alert -->
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-[#e8e4de]">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-light text-[#2d5a3d]">Rupture de Stock</h3>
+            <p class="text-sm text-[#a8897a]">Produits épuisés</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-3xl font-serif font-light text-red-600">{{outOfStockProducts}}</span>
+          <span class="text-sm text-[#a8897a]">produit(s)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

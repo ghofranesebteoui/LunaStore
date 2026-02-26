@@ -1,0 +1,251 @@
+/* Import Google Font - Playfair Display for serif (luxury feel) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&display=swap');
+
+:host {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Serif font for headings */
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Animation for fade in */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, transform, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Card hover effects */
+.bg-white {
+  transition: all 0.3s ease;
+}
+
+.bg-white:hover {
+  transform: translateY(-2px);
+}
+
+/* Custom scrollbar with premium colors */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf8f3;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4a5a5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8897a;
+}
+
+/* Tooltip styling */
+#tooltip {
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Chart container styling */
+canvas {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+/* Table styling enhancements */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+table tbody tr {
+  border-bottom: 1px solid #e8e4de;
+}
+
+table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Button hover effects */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Input focus effects */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(45, 90, 61, 0.1);
+}
+
+/* Modal animations */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.fixed.inset-0 > div {
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+/* Status badge styling */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grid {
+    gap: 1rem;
+  }
+  
+  .font-serif {
+    font-size: 1.5rem;
+  }
+  
+  table {
+    font-size: 0.875rem;
+  }
+}
+
+/* Elegant shadow effects */
+.shadow-elegant {
+  box-shadow: 0 4px 6px -1px rgba(45, 90, 61, 0.1), 
+              0 2px 4px -1px rgba(45, 90, 61, 0.06);
+}
+
+.shadow-elegant:hover {
+  box-shadow: 0 10px 15px -3px rgba(45, 90, 61, 0.1), 
+              0 4px 6px -2px rgba(45, 90, 61, 0.05);
+}
+
+/* Premium gradient backgrounds */
+.bg-gradient-premium {
+  background: linear-gradient(135deg, #2d5a3d 0%, #1e3d29 100%);
+}
+
+/* Text selection color */
+::selection {
+  background-color: #d4a5a5;
+  color: white;
+}
+
+::-moz-selection {
+  background-color: #d4a5a5;
+  color: white;
+}
+
+/* Disabled state styling */
+button:disabled,
+input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid #d4a5a5;
+  outline-offset: 2px;
+}
+
+/* Chart tooltip custom styling */
+.chartjs-tooltip {
+  background: white;
+  border: 1px solid #e8e4de;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  color: #2d5a3d;
+  font-size: 0.875rem;
+  padding: 0.75rem;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, -100%);
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+
+/* Smooth page transitions */
+.page-transition {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Premium border styles */
+.border-premium {
+  border: 1px solid rgba(45, 90, 61, 0.1);
+}
+
+.border-premium:hover {
+  border-color: #d4a5a5;
+}

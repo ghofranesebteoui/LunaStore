@@ -1,0 +1,103 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#faf8f3] py-12 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Titre -->
+    <h1 class="text-center font-serif text-5xl font-light text-[#2d5a3d] mb-12 tracking-wide">
+      Votre panier
+    </h1>
+
+    <!-- Panier vide -->
+    <div *ngIf="cart.cartItems.length === 0" class="text-center py-20 bg-white rounded-2xl shadow-lg border border-[#e8e4de]">
+      <div class="mb-8">
+        <svg class="w-28 h-28 mx-auto text-[#d4a5a5]/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+      </div>
+      <h2 class="font-serif text-3xl text-[#2d5a3d] mb-4">Votre panier est vide</h2>
+      <p class="text-[#a8897a] mb-8 text-lg">Découvrez nos collections et ajoutez vos coups de cœur</p>
+      <a routerLink="/" class="inline-flex items-center gap-3 px-8 py-4 bg-[#2d5a3d] text-white rounded-full hover:bg-[#d4a5a5] hover:text-[#2d5a3d] transition-all duration-300 font-medium shadow-md hover:shadow-xl transform hover:-translate-y-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        Continuer mes achats
+      </a>
+    </div>
+
+    <!-- Panier avec produits -->
+    <div *ngIf="cart.cartItems.length > 0" class="space-y-8">
+
+      <!-- Liste des articles -->
+      <div class="bg-white rounded-2xl shadow-lg border border-[#e8e4de] overflow-hidden">
+        <div class="divide-y divide-[#e8e4de]">
+          <div *ngFor="let item of cart.cartItems" class="p-6 lg:p-8 flex flex-col lg:flex-row gap-6 hover:bg-[#faf8f3]/30 transition-all duration-300">
+            
+            <!-- Image -->
+            <div class="flex-shrink-0">
+              <img [src]="item.product.imageUrl || 'https://via.placeholder.com/150'"
+                   [alt]="item.product.name"
+                   class="w-32 h-32 object-cover rounded-xl shadow-sm">
+            </div>
+
+            <!-- Infos produit -->
+            <div class="flex-1">
+              <h3 class="font-serif text-2xl text-[#2d5a3d] mb-2">{{ item.product.name }}</h3>
+              <p class="text-[#a8897a] text-sm mb-4">{{ item.product.description }}</p>
+
+              <!-- Quantité -->
+              <div class="flex items-center gap-4">
+                <span class="text-sm text-[#2d5a3d] font-medium">Quantité :</span>
+                <div class="flex items-center border border-[#d4a5a5] rounded-full overflow-hidden">
+                  <button (click)="decreaseQuantity(item)"
+                          class="px-4 py-2 hover:bg-[#d4a5a5] hover:text-white transition-colors">
+                    −
+                  </button>
+                  <span class="px-6 py-2 text-[#2d5a3d] font-medium">{{ item.quantity }}</span>
+                  <button (click)="increaseQuantity(item)"
+                          class="px-4 py-2 hover:bg-[#d4a5a5] hover:text-white transition-colors">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prix & suppression -->
+            <div class="text-right space-y-4">
+              <div class="text-2xl font-medium text-[#2d5a3d]">
+                {{ (item.quantity * item.product.price).toFixed(3) }} TND
+              </div>
+              <button (click)="removeProductFromCart(item.product.id)"
+                      class="text-[#d4a5a5] hover:text-red-700 text-sm font-medium flex items-center gap-2 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Résumé du panier -->
+      <div class="bg-white rounded-2xl shadow-lg border border-[#e8e4de] p-8">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="font-serif text-3xl text-[#2d5a3d]">Total</h2>
+          <span class="font-serif text-4xl text-[#2d5a3d]">{{ cart.totalPrice.toFixed(3) }} TND</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button (click)="clearCart()"
+                  class="flex-1 py-4 border border-[#d4a5a5] text-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all duration-300 font-medium">
+            Vider le panier
+          </button>
+          <a routerLink="/checkout"
+             class="flex-1 py-4 bg-[#2d5a3d] text-white text-center rounded-full hover:bg-[#d4a5a5] hover:text-[#2d5a3d] transition-all duration-300 font-medium shadow-md hover:shadow-xl transform hover:-translate-y-1">
+            Passer la commande
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

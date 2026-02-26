@@ -1,0 +1,190 @@
+<div class="min-h-screen bg-[#faf8f3] flex items-center justify-center p-6 relative overflow-hidden">
+  <!-- Decorative background elements -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-[#d4a5a5] rounded-full opacity-10 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-[#2d5a3d] rounded-full opacity-10 blur-3xl"></div>
+  </div>
+
+  <div class="w-full max-w-md relative z-10">
+    <!-- Logo/Brand Section -->
+    <div class="text-center mb-8 animate-fadeIn">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#2d5a3d] to-[#1e3d29] rounded-full mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+      </div>
+      <h1 class="font-serif text-4xl font-light text-[#2d5a3d] mb-2 tracking-tight">Administration</h1>
+      <p class="text-[#a8897a] text-sm">Connectez-vous pour accéder au panneau d'administration</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="bg-white rounded-xl shadow-lg border border-[#e8e4de] overflow-hidden transform transition-all duration-300 hover:shadow-xl animate-slideUp">
+      <!-- Card Header -->
+      <div class="bg-gradient-to-r from-[#2d5a3d] to-[#1e3d29] px-8 py-6 text-center">
+        <h2 class="font-serif text-2xl font-light text-white tracking-wide">Connexion Sécurisée</h2>
+      </div>
+      
+      <!-- Login Form -->
+      <form (ngSubmit)="onLogin()" class="p-8 space-y-6">
+        <!-- Username Field -->
+        <div class="space-y-2">
+          <label for="username" class="block text-sm font-medium text-[#2d5a3d]">
+            Nom d'utilisateur
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg class="w-5 h-5 text-[#a8897a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </div>
+            <input 
+              type="text" 
+              id="username" 
+              [(ngModel)]="username" 
+              name="username" 
+              required
+              class="w-full pl-12 pr-4 py-3 border border-[#d4a5a5] rounded-lg bg-white text-[#2d5a3d] focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+              placeholder="admin"
+            />
+          </div>
+        </div>
+        
+        <!-- Password Field -->
+        <div class="space-y-2">
+          <label for="password" class="block text-sm font-medium text-[#2d5a3d]">
+            Mot de passe
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg class="w-5 h-5 text-[#a8897a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+              </svg>
+            </div>
+            <input 
+              type="password" 
+              id="password" 
+              [(ngModel)]="password" 
+              name="password" 
+              required
+              class="w-full pl-12 pr-4 py-3 border border-[#d4a5a5] rounded-lg bg-white text-[#2d5a3d] focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all duration-200 placeholder-[#a8897a]"
+              placeholder="••••••••"
+            />
+          </div>
+        </div>
+        
+        <!-- Login Button -->
+        <button 
+          type="submit"
+          class="w-full bg-gradient-to-r from-[#2d5a3d] to-[#1e3d29] text-white font-medium py-3 px-4 rounded-lg hover:from-[#3d6a4d] hover:to-[#2d5a3d] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 focus:ring-4 focus:ring-[#d4a5a5] focus:ring-opacity-50"
+        >
+          <span class="flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+            </svg>
+            Se connecter
+          </span>
+        </button>
+        
+        <!-- Error Message -->
+        <div 
+          *ngIf="errorMessage" 
+          class="p-4 bg-red-50 border border-red-200 text-red-800 rounded-lg animate-shake flex items-start gap-3"
+        >
+          <svg class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div>
+            <p class="font-medium text-sm">Erreur de connexion</p>
+            <p class="text-sm">{{ errorMessage }}</p>
+          </div>
+        </div>
+      </form>
+
+      <!-- Card Footer -->
+      <div class="px-8 py-6 bg-[#faf8f3] border-t border-[#e8e4de]">
+        <div class="flex items-center justify-center gap-2 text-sm text-[#a8897a]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Accès réservé aux administrateurs uniquement</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to Home Link -->
+    <div class="text-center mt-6 animate-fadeIn" style="animation-delay: 0.2s;">
+      <a 
+        routerLink="/" 
+        class="inline-flex items-center gap-2 text-[#a8897a] hover:text-[#2d5a3d] transition-colors duration-200 text-sm font-medium"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Retour à l'accueil
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-out;
+}
+
+/* Custom checkbox styling */
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #2d5a3d;
+  border-color: #2d5a3d;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid #d4a5a5;
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for all interactive elements */
+button, input, a {
+  transition: all 0.2s ease;
+}
+</style>

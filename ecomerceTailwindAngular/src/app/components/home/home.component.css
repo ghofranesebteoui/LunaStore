@@ -1,0 +1,10 @@
+/* Premium home page styling */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .product-card {
+    @apply transition-all duration-300;
+  }
+}

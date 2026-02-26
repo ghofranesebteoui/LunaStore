@@ -1,0 +1,29 @@
+:host {
+  --beige: #faf8f3;
+  --green-dark: #2d5a3d;
+  --rose: #d4a5a5;
+}
+
+.bg-beige {
+  background-color: var(--beige);
+}
+
+.bg-green-dark {
+  background-color: var(--green-dark);
+}
+
+.text-green-dark {
+  color: var(--green-dark);
+}
+
+.border-green-dark {
+  border-color: var(--green-dark);
+}
+
+.text-rose {
+  color: var(--rose);
+}
+
+.font-serif {
+  font-family: "Playfair Display", serif;
+}

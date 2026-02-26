@@ -1,0 +1,153 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#faf8f3] py-16 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Titre -->
+    <h1 class="text-center font-serif text-5xl font-light text-[#2d5a3d] mb-12 tracking-wide">
+      Mes adresses
+    </h1>
+
+    <!-- Message d'erreur global -->
+    <div *ngIf="errorMessage" class="mb-8 p-5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-center font-medium">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Liste des adresses -->
+    <div *ngIf="addresses.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div *ngFor="let address of addresses"
+           class="bg-white rounded-2xl shadow-lg border border-[#e8e4de] p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+
+        <div class="mb-6">
+          <h3 class="font-serif text-2xl text-[#2d5a3d] mb-3">{{ address.streetAddress }}</h3>
+          <p class="text-[#a8897a] leading-relaxed">
+            {{ address.city }}<br>
+            {{ address.state }} {{ address.zipCode }}<br>
+            {{ address.country }}
+          </p>
+        </div>
+
+        <div class="flex gap-4">
+          <button (click)="openEditAddressModal(address)"
+                  class="flex-1 flex items-center justify-center gap-3 py-4 border border-[#d4a5a5] text-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all duration-300 font-medium">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            Modifier
+          </button>
+          <button (click)="deleteAddress(address.id)"
+                  class="flex-1 flex items-center justify-center gap-3 py-4 bg-[#d4a5a5]/10 text-[#d4a5a5] rounded-full hover:bg-red-600 hover:text-white transition-all duration-300 font-medium">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- État vide -->
+    <div *ngIf="addresses.length === 0 && !errorMessage"
+         class="text-center py-20 bg-white rounded-2xl shadow-lg border border-[#e8e4de]">
+      <svg class="w-24 h-24 mx-auto text-[#d4a5a5]/20 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+      <p class="text-[#a8897a] text-lg">Vous n’avez pas encore d’adresse enregistrée.</p>
+    </div>
+
+    <!-- Bouton Ajouter -->
+    <div class="text-center mt-12">
+      <button (click)="openAddAddressModal()"
+              class="inline-flex items-center gap-4 px-10 py-5 bg-[#2d5a3d] text-white rounded-full hover:bg-[#d4a5a5] hover:text-[#2d5a3d] transition-all duration-300 font-medium text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Ajouter une adresse
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Ajouter / Modifier -->
+<div *ngIf="showAddModal || showEditModal"
+     class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl shadow-2xl border border-[#e8e4de] max-w-lg w-full p-8">
+
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="font-serif text-3xl text-[#2d5a3d]">
+        {{ isEditMode ? 'Modifier l’adresse' : 'Nouvelle adresse' }}
+      </h2>
+      <button (click)="closeModal()" class="text-[#a8897a] hover:text-[#2d5a3d] text-3xl font-bold">×</button>
+    </div>
+
+    <form [formGroup]="addressForm" (ngSubmit)="saveAddress()" class="space-y-6">
+
+      <!-- Rue et numéro -->
+      <div>
+        <label class="block text-sm font-medium text-[#2d5a3d] mb-2">Rue et numéro</label>
+        <input formControlName="streetAddress" type="text"
+               placeholder="12 Avenue Habib Bourguiba"
+               class="w-full px-5 py-4 border border-[#d4a5a5] rounded-xl focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all placeholder-[#a8897a]"
+               [ngClass]="{'border-red-400': f.streetAddress.touched && f.streetAddress.invalid}">
+      </div>
+
+      <!-- Ville & État -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2">Ville</label>
+          <input formControlName="city" placeholder="Tunis"
+                 class="w-full px-5 py-4 border border-[#d4a5a5] rounded-xl focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all"
+                 [ngClass]="{'border-red-400': f.city.touched && f.city.invalid}">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2">État / Gouvernorat</label>
+          <input formControlName="state" placeholder="Tunis"
+                 class="w-full px-5 py-4 border border-[#d4a5a5] rounded-xl focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all"
+                 [ngClass]="{'border-red-400': f.state.touched && f.state.invalid}">
+        </div>
+      </div>
+
+      <!-- Code postal & Pays -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2">Code postal</label>
+          <input formControlName="zipCode" placeholder="1000"
+                 class="w-full px-5 py-4 border border-[#d4a5a5] rounded-xl focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all"
+                 [ngClass]="{'border-red-400': f.zipCode.touched && f.zipCode.invalid}">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-[#2d5a3d] mb-2">Pays</label>
+          <input formControlName="country" placeholder="Tunisie"
+                 class="w-full px-5 py-4 border border-[#d4a5a5] rounded-xl focus:ring-2 focus:ring-[#d4a5a5] focus:border-[#2d5a3d] transition-all"
+                 [ngClass]="{'border-red-400': f.country.touched && f.country.invalid}">
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="flex gap-4 pt-6">
+        <button type="button" (click)="closeModal()"
+                class="flex-1 py-4 border border-[#d4a5a5] text-[#d4a5a5] rounded-full hover:bg-[#d4a5a5] hover:text-white transition-all font-medium">
+          Annuler
+        </button>
+        <button type="submit" [disabled]="addressForm.invalid || isLoading"
+                class="flex-1 py-4 bg-[#2d5a3d] text-white rounded-full hover:bg-[#d4a5a5] hover:text-[#2d5a3d] transition-all font-medium shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+          <span *ngIf="isLoading" class="flex items-center justify-center gap-2">
+            <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+            </svg>
+            Enregistrement...
+          </span>
+          <span *ngIf="!isLoading">
+            {{ isEditMode ? 'Enregistrer les modifications' : 'Ajouter l’adresse' }}
+          </span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
